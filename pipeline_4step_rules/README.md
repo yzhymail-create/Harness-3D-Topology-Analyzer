@@ -1,5 +1,11 @@
 # 四步简化管线（Harness 3D Topology Pipeline, 4-Step）
 
+## 适用系统：Linux 版
+
+- 实测环境：Ubuntu 24.04 LTS（x86_64），Python 3.12 64 位，cadquery-ocp 8.0.1.0.0，numpy 2.5.3（2026-11-29 地板线束全程实测通过）。
+- 其他 Linux 发行版未逐一实测；依赖均有 manylinux 轮子，理论上可跑，以实测为准。
+- Windows 请用同仓库 `pipeline_4step_rules_win/`（Windows 版），不要直接用本版：本版 common.py 含 Linux 专用模块 `resource`，Windows 上会导入失败。
+
 2026-11-14 建。目标：在本机 7.7GB 内存上跑通地板线束（732MB，804 solids），
 出完整拓扑结果。原版 v7_final 在本机两次跑到约 14.5 分钟被 OOM 杀
 （EXIT 137），根因是网格邻近（`USE_MESH_PROXIMITY`）把 804 个实体全三角化。
@@ -24,9 +30,9 @@ X1X 与用户 VBA 真值逐项一致（10 管/7 连接器/4 卡扣/14 线段）�
 安装：`pip install cadquery-ocp==8.0.1.0.0 numpy==2.5.3`
 （或 `pip install -r requirements.txt`，同目录）
 
-注意：以上环境只在 Linux（Python 3.12.3）上实测通过；Windows 64 位的轮子
-兼容性已按 PyPI 逐项核实（OCP 8.0.1 / numpy 2.5.3 均有 cp312 win_amd64
-轮子），但未在真实 Windows 机器上跑过，第一遍在 Windows 上跑即为验证。
+注意：以上环境只在 Linux（Python 3.12.3）上实测通过。Windows 版见同仓库
+`pipeline_4step_rules_win/`，已于 2026-11-29 在真实 Windows 机器
+（Windows Server 2022）上实测通过，与本版结果一致（容差 1e-6 逐项 0 差异）。
 Python 3.11 及以下跑不了（numpy 2.5.3 要求 ≥3.12）。
 
 ## 仓库布局
